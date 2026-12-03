@@ -20,7 +20,7 @@ export function initCalculator() {
   const update = () => {
     const h = parseFloat(input.value);
     const w = maxWeight(h, table);
-    out.textContent = w === null ? '—' : w.toFixed(1) + ' kg';
+    out.textContent = w === null ? '\u00a0' : w.toFixed(1) + ' kg';   // the label below says what to enter
     lbl.textContent = w === null ? 'Enter a height between 140 and 220 cm' : band(h, table);
   };
   input.addEventListener('input', update);
@@ -119,7 +119,8 @@ export function renderHighlights() {
 export function renderPartners() {
   document.getElementById('partner-grid').innerHTML = PARTNERS.map(p => `
     <article class="partner">
-      <h3>${p.name}${p.tbc ? ' <span class="tbc-chip">TBC</span>' : ''}</h3>
+      ${p.logo ? `<img class="partner-logo" src="${p.logo.src}" width="${p.logo.w}" height="${p.logo.h}" alt="" loading="lazy">` : ''}
+      <h3${p.logo ? ' class="visually-hidden"' : ''}>${p.name}${p.tbc ? ' <span class="tbc-chip">TBC</span>' : ''}</h3>
       <div class="role">${p.role}</div>
       ${p.contact ? `<div class="contact">${p.contact}</div>` : ''}
       <table>${p.items.map(([n, v]) => `<tr><td>${n}</td><td>${tbc(v)}</td></tr>`).join('')}</table>

@@ -235,6 +235,7 @@ html.reduced .fuse-spark{display:none}
 .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:2rem}
 .partner{border:1px solid var(--rule);padding:2rem}
 .partner h3{font-family:'Anton',sans-serif;font-size:1.75rem;text-transform:uppercase}
+.partner-logo{display:block;width:min(100%,300px);height:auto;margin-bottom:1rem}
 .partner .role{color:var(--ember);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;margin-top:.25rem}
 .partner .contact{margin-top:.25rem;color:#CFC4BF;font-size:.875rem}
 .partner table{width:100%;margin:1.5rem 0;border-collapse:collapse}
@@ -243,7 +244,7 @@ html.reduced .fuse-spark{display:none}
 .partner ul{list-style:none}
 .partner li{color:#CFC4BF;font-size:.875rem;line-height:1.6;padding-left:1rem;position:relative;max-width:65ch}
 .partner li+li{margin-top:.5rem}
-.partner li::before{content:'—';position:absolute;left:0;color:var(--flame)}
+.partner li::before{content:'•';position:absolute;left:0;color:var(--flame)}
 .social-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:2.5rem}
 .social-body p{color:#CFC4BF;line-height:1.7;max-width:65ch}
 .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
@@ -322,6 +323,8 @@ html.reduced .g-glow.fifth{opacity:.9}
 .g-line{font-size:clamp(2.5rem,7.5vw,6.5rem);margin-top:1rem}
 .g-l1{display:inline-block;color:var(--bone)}
 .g-l2{display:inline-block;color:var(--blaze)}
+/* Small labels that sit on the fire art: ash disappears into it. */
+#hero-facts dt.label,.g-copy .label,#presents .label,#countdown-label,#countdown i{color:#E8E1DC;text-shadow:0 0 10px #0A0705,0 0 3px #0A0705}
 html.reduced #gathering{height:auto;min-height:70svh;padding:var(--section-y) var(--pad)}
 /* Climb: no pin, no sideways motion anywhere — Troy flagged the old
    desktop rail-pan as unwanted (same "sideways" complaint he's made

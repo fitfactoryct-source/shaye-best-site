@@ -85,7 +85,7 @@ export const DATES = [
   { day: 'fri', time: EVENT.regTime, what: 'Athlete registration', detail: 'No late entries accepted.',
     paths: ['athletes'] },
   { day: 'sat', time: EVENT.athleteMeeting, what: 'Compulsory athlete meeting',
-    detail: 'Backstage. The #shayebestclassicloading trophy and R1 000 is awarded here. ' + ZAR_NOTE, paths: ['athletes'] },
+    detail: 'Backstage. The #shayebestclassicloading trophy and R1 000 are awarded here. ' + ZAR_NOTE, paths: ['athletes'] },
   { day: 'sat', time: EVENT.doors, what: 'Doors open to the public', paths: ['spectators'] },
   { day: 'sat', time: EVENT.start, what: 'Show starts', paths: ['athletes', 'spectators'] }
 ];
@@ -98,12 +98,15 @@ export const PARTNERS = [
              ['Hair (straightened / curled / high ponytail / braid)', TBC('R350')],
              ['Full combo: makeup + hair + tan', TBC('R1 550')] ],
     rules: [ 'Company, prices and rules to be confirmed. They will be shared in the athlete WhatsApp group.' ] },
+  // 2027 photo package: Studio Audacity's own flyer, supplied by Troy 3 Dec 2026.
   { name: 'Studio Audacity', role: 'Official event photography', contact: 'Jay · 076 968 0184',
-    items: [ ['Early bird: book and pay before the event', TBC('R400')], ['Normal package', TBC('R500')] ],
-    rules: [ 'All stage photographs in high-resolution digital format, for all divisions.',
+    logo: { src: 'assets/partners/studio-audacity.png', w: 800, h: 242 },
+    items: [ ['Early bird: book and pay before the event', 'R500'], ['Normal package', 'R650'] ],
+    rules: [ 'Individual competitor photographs only.',
+             'All your line-ups: stage photographs in high-resolution digital format.',
              'Minimum 2 weeks after the event for release, due to the number of participants.',
-             'Delivered via WeTransfer.',
-             'Studio Audacity retain the rights for first release of the official photos as watermarked previews.' ] }
+             'Photos are sent digitally via an available platform.',
+             'Studio Audacity retain the rights for first release of the official photos as previews.' ] }
 ];
 
 export const SOCIAL_TROPHY = {
@@ -194,7 +197,7 @@ export const FAQ = [
   { q: 'How do I know if I qualify for Classic Physique?',
     a: () => 'Use the calculator on this page. Enter your height and it gives your maximum stage weight from the 2027 table.' },
   { q: 'When do I get my photos?',
-    a: f => 'Minimum two weeks after the event, sent via WeTransfer by Studio Audacity. ' + (isTbc(PARTNERS[1].items[0][1]) || isTbc(PARTNERS[1].items[1][1])
+    a: f => 'Minimum two weeks after the event, sent digitally by Studio Audacity. ' + (isTbc(PARTNERS[1].items[0][1]) || isTbc(PARTNERS[1].items[1][1])
       ? 'Photo package prices are to be confirmed.'
       : `${f(PARTNERS[1].items[0][1])} if you book and pay before the event, ${f(PARTNERS[1].items[1][1])} after.`) },
   { q: 'Is there a prize for every line-up winner?',
